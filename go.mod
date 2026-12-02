@@ -3,8 +3,8 @@ module code.cloudfoundry.org/garden
 go 1.26.0
 
 require (
-	code.cloudfoundry.org/lager/v3 v3.96.0
-	github.com/onsi/ginkgo/v2 v2.34.0
+	code.cloudfoundry.org/lager/v3 v3.97.0
+	github.com/onsi/ginkgo/v2 v2.35.0
 	github.com/onsi/gomega v1.44.0
 	github.com/tedsuo/rata v1.0.0
 )
@@ -16,7 +16,7 @@ require (
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
 	github.com/google/go-cmp v0.7.0 // indirect
-	github.com/google/pprof v0.0.0-20261111200114-fac431ef4d26 // indirect
+	github.com/google/pprof v0.0.0-20261118010117-084b33a85f63 // indirect
 	github.com/onsi/ginkgo v1.16.5 // indirect
 	github.com/openzipkin/zipkin-go v0.4.3 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
