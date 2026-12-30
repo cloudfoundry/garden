@@ -6,6 +6,29 @@
 
 ### Maintenance
 
+## 1.47.7
+
+### Fixes
+- Gomega can be used with any Go 1.26 release again.  The released `go.mod` asked for Go 1.26.7, which only Gomega's own tests need, and now asks for the lowest patch release that Gomega's dependencies need, currently 1.26.0.  Thanks @ldez! (#968)
+
+## 1.47.6
+
+### Fixes
+- `gmeasure`'s tables keep the end of a word that is too long for its column, such as a long experiment name or annotation, instead of cutting it off.  Thanks @Mohanad49! (#964, #966)
+- `MatchYAML` compares timestamps by the instant they represent.  A timestamp with an offset such as `+05:30` now matches itself whatever the machine's time zone, and also matches the same instant written with another offset, so `MatchYAML` no longer tells two offsets apart.  Thanks @Mohanad49! (#965, #967)
+
+## 1.47.5
+
+### Fixes
+- `MatchXML` no longer takes what follows the root element for a part of it.  A newline after a root element that has no child elements, as in `<a>text</a>\n`, no longer makes the document differ from the same one without it, and `<a/><b/>`, which used to match `<a><b/></a>`, no longer does.  Thanks @Mohanad49! (#960, #962)
+- `ghttp`'s `RespondWithJSONEncoded`, `RespondWithJSONEncodedPtr` and `RespondWithProto` no longer add their `Content-Type` to the `http.Header` they are given, so handlers can share one, and they accept `nil` headers instead of panicking.  Thanks @Mohanad49! (#961, #963)
+
+## 1.47.4
+
+### Fixes
+- `gstruct`'s `MatchFields`, `MatchKeys`, `MatchElements` and their variants return their usual wrong-type error instead of panicking when ACTUAL is `nil`, so `Eventually` keeps polling while a value is still `nil`.  Thanks @Mohanad49! (#956, #958)
+- `HaveField` and `HaveExistingField` return an error instead of panicking when the field is unexported, or belongs to an embedded pointer that is `nil`.  Thanks @Mohanad49! (#957, #959)
+
 ## 1.47.3
 
 ### Fixes
